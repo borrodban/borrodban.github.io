@@ -242,15 +242,16 @@ nav.menu{display:flex;flex-wrap:wrap;gap:28px;font-size:14px;letter-spacing:.06e
 <div class="field"><label for="f-apellidos" data-t="fSurname"></label><input id="f-apellidos" name="apellidos" type="text" autocomplete="family-name" aria-describedby="e-apellidos"><span class="err" id="e-apellidos"></span></div>
 <div class="field full"><label for="f-correo" data-t="fEmail"></label><input id="f-correo" name="correo" type="email" inputmode="email" autocomplete="email" aria-describedby="e-correo"><span class="err" id="e-correo"></span></div>
 <div class="field full"><label for="f-mensaje" data-t="fNeed"></label><textarea id="f-mensaje" name="mensaje" rows="5" data-tph="fNeedPh" aria-describedby="e-mensaje"></textarea><span class="err" id="e-mensaje"></span></div>
-<button class="btn solid" type="submit" data-t="fSubmit"></button>
+<input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+<button class="btn solid" type="submit" id="submitBtn" data-t="fSubmit"></button>
 </form>
 <div class="sent" id="sent" role="status">
 <h3 id="sentTitle"></h3>
-<p data-t="sentText"></p>
+<p id="sentText"></p>
 <div class="btns" style="gap:12px">
 <a class="btn solid" id="sendGmail" href="#" target="_blank" rel="noopener" data-t="sendGmail"></a>
 <a class="btn" id="sendApp" href="#" data-t="sendApp"></a>
-<button type="button" class="linkbtn" id="editMsg" data-t="editMsg"></button>
+<button type="button" class="linkbtn" id="editMsg"></button>
 </div>
 </div>
 </div>
@@ -302,7 +303,7 @@ const TEXT = {
     hireTitle: '¿Necesitas un modelador?', hireText: 'Cuéntame qué tienes en mente —una habitación, un entorno o un objeto— y te responderé lo antes posible para darle forma juntos en 3D.',
     fName: 'Nombre', fSurname: 'Apellidos', fEmail: 'Correo electrónico', fNeed: '¿Qué es lo que necesitas?', fNeedPh: 'Cuéntame la idea: tipo de espacio u objeto, estilo, referencias, plazos…', fSubmit: 'Enviar mensaje',
     errReq: 'Este campo es obligatorio.', errEmail: 'Escribe un correo válido, por ejemplo nombre@correo.com.',
-    thanksPre: '¡Gracias, ', thanksPost: '!', sentText: 'Tu mensaje ya está preparado. Último paso: elige desde dónde enviarlo y pulsa Enviar.', sendGmail: 'Enviar con Gmail', sendApp: 'Abrir mi app de correo', editMsg: 'Editar mensaje',
+    thanksPre: '¡Gracias, ', thanksPost: '!', sending: 'Enviando…', sentOk: 'Tu mensaje me ha llegado correctamente. Te responderé lo antes posible.', sentFail: 'No se pudo enviar el mensaje automáticamente. Puedes enviármelo tú con uno de estos botones:', againMsg: 'Enviar otro mensaje', sendGmail: 'Enviar con Gmail', sendApp: 'Abrir mi app de correo', editMsg: 'Editar mensaje',
     mailSubject: 'Encargo 3D', mailName: 'Nombre', mailSurname: 'Apellidos', mailEmail: 'Correo', mailNeed: '¿Qué necesito?',
     navProjects: 'Proyectos', navServices: 'Estilos', navProcess: 'Proceso', navSkills: 'Habilidades', navAbout: 'Sobre mí', navContact: 'Contacto',
     eyebrow: 'Diseñador 3D de interiores · Freelance · Blender',
@@ -351,7 +352,7 @@ const TEXT = {
     hireTitle: 'Need a 3D modeler?', hireText: 'Tell me what you have in mind —a room, an environment or an object— and I will get back to you as soon as possible so we can shape it together in 3D.',
     fName: 'First name', fSurname: 'Last name', fEmail: 'Email', fNeed: 'What do you need?', fNeedPh: 'Tell me the idea: type of space or object, style, references, deadlines…', fSubmit: 'Send message',
     errReq: 'This field is required.', errEmail: 'Enter a valid email, e.g. name@email.com.',
-    thanksPre: 'Thanks, ', thanksPost: '!', sentText: 'Your message is ready. Last step: choose where to send it from and press Send.', sendGmail: 'Send with Gmail', sendApp: 'Open my email app', editMsg: 'Edit message',
+    thanksPre: 'Thanks, ', thanksPost: '!', sending: 'Sending…', sentOk: 'Your message has reached me. I will get back to you as soon as possible.', sentFail: 'The message could not be sent automatically. You can send it yourself with one of these buttons:', againMsg: 'Send another message', sendGmail: 'Send with Gmail', sendApp: 'Open my email app', editMsg: 'Edit message',
     mailSubject: '3D commission', mailName: 'First name', mailSurname: 'Last name', mailEmail: 'Email', mailNeed: 'What I need',
     navProjects: 'Projects', navServices: 'Styles', navProcess: 'Process', navSkills: 'Skills', navAbout: 'About', navContact: 'Contact',
     eyebrow: '3D Interior Designer · Freelance · Blender',
@@ -406,6 +407,9 @@ let boxProject = null;
 let projects = [];
 let formErrors = {};
 let sentData = null;
+let sendStatus = '';
+let sending = false;
+const W3F_KEY = '26ba4ccb-6ec5-4057-9565-bb342f1cd316';
 let copyTimer = null;
 
 function buildProjects(t) {
@@ -517,7 +521,14 @@ function renderForm() {
     $('sendGmail').href = 'https://mail.google.com/mail/?view=cm&fs=1&to=borrodban@gmail.com&su=' + enc(subject) + '&body=' + enc(body);
     $('sendApp').href = 'mailto:borrodban@gmail.com?subject=' + enc(subject) + '&body=' + enc(body);
     $('sentTitle').textContent = t.thanksPre + sentData.nombre + t.thanksPost;
+    const ok = sendStatus === 'ok';
+    $('sentText').textContent = ok ? t.sentOk : t.sentFail;
+    $('sendGmail').style.display = ok ? 'none' : '';
+    $('sendApp').style.display = ok ? 'none' : '';
+    $('editMsg').textContent = ok ? t.againMsg : t.editMsg;
   }
+  $('submitBtn').textContent = sending ? t.sending : t.fSubmit;
+  $('submitBtn').disabled = sending;
 }
 
 function render() {
@@ -560,7 +571,7 @@ document.addEventListener('click', (e) => {
     try { navigator.clipboard.writeText('borrodban@gmail.com').then(() => done(true), () => done(false)); } catch (err) { done(false); }
     return;
   }
-  if (e.target.closest('#editMsg')) { sentData = null; renderForm(); $('f-nombre').focus(); return; }
+  if (e.target.closest('#editMsg')) { if (sendStatus === 'ok') $('hireForm').reset(); sentData = null; sendStatus = ''; renderForm(); $('f-nombre').focus(); return; }
   const step = e.target.closest('[data-step]');
   if (step) { const [i, d] = step.dataset.step.split(':').map(Number); idx[i] = (idx[i] || 0) + d; updateMedia(i); return; }
   const open = e.target.closest('[data-open]');
@@ -586,7 +597,27 @@ $('hireForm').addEventListener('submit', (e) => {
     $('f-' + first).focus();
     return;
   }
-  sentData = d; renderForm();
+  if (sending) return;
+  if (f.botcheck && f.botcheck.checked) return;
+  sending = true; renderForm();
+  const t = TEXT[lang];
+  const finish = (ok) => { sending = false; sentData = d; sendStatus = ok ? 'ok' : 'fail'; renderForm(); $('sentTitle').focus && $('sent').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); };
+  fetch('https://api.web3forms.com/submit', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+    body: JSON.stringify({
+      access_key: W3F_KEY,
+      subject: t.mailSubject + ' — ' + d.nombre + ' ' + d.apellidos,
+      from_name: d.nombre + ' ' + d.apellidos + ' (portafolio)',
+      name: d.nombre + ' ' + d.apellidos,
+      email: d.correo,
+      replyto: d.correo,
+      [t.mailName]: d.nombre,
+      [t.mailSurname]: d.apellidos,
+      message: d.mensaje,
+      botcheck: false
+    })
+  }).then((r) => r.json().catch(() => ({}))).then((j) => finish(!!(j && j.success))).catch(() => finish(false));
 });
 ['nombre', 'apellidos', 'correo', 'mensaje'].forEach((k) => $('f-' + k).addEventListener('input', () => { if (formErrors[k]) { delete formErrors[k]; renderForm(); } }));
 
