@@ -160,7 +160,6 @@ nav.menu{display:flex;flex-wrap:wrap;gap:28px;font-size:14px;letter-spacing:.06e
 <nav class="menu" data-ta="navLabel">
 <a class="nav" href="#proyectos" data-t="navProjects"></a>
 <a class="nav" href="#servicios" data-t="navServices"></a>
-<a class="nav" href="#sobre-mi" data-t="navAbout"></a>
 <a class="nav" href="#habilidades" data-t="navSkills"></a>
 <a class="nav accent" href="#contacto" data-t="navContact"></a>
 </nav>
@@ -204,28 +203,11 @@ nav.menu{display:flex;flex-wrap:wrap;gap:28px;font-size:14px;letter-spacing:.06e
 <div class="tiles" id="services"></div>
 </section>
 
-<section id="sobre-mi" class="band">
+<section id="habilidades" class="band">
 <div class="wrap sec">
-<div class="about">
-<div class="photo reveal" data-t="photoSlot"></div>
-<div class="aboutcol reveal">
-<p class="eyebrow" data-t="aboutEyebrow"></p>
-<h2 class="h2" data-t="aboutTitle"></h2>
-<p class="body" data-t="aboutBio"></p>
-<p class="body" data-t="aboutBio2"></p>
-<p class="body" data-t="aboutPlace"></p>
-<div style="display:flex;flex-direction:column;gap:12px;padding-top:8px">
-<p class="dim" style="margin:0;font-size:13px;letter-spacing:.12em;text-transform:uppercase" data-t="toolsLabel"></p>
-<ul class="chips" id="tools"></ul>
-</div>
-</div>
-</div>
-</div>
-</section>
-
-<section id="habilidades" class="wrap sec">
 <div class="head reveal"><div><p class="eyebrow" data-t="skillsEyebrow"></p><h2 class="h2" data-t="skillsTitle"></h2></div><p class="muted" data-t="skillsText"></p></div>
 <div class="skills" id="skills"></div>
+</div>
 </section>
 
 <section id="contacto" style="border-top:1px solid var(--line)">
@@ -329,7 +311,7 @@ const TEXT = {
       { title: 'Interiores realistas', text: 'Renders con iluminación y materiales creíbles, renderizados en Cycles.' },
       { title: 'Estilo a medida', text: 'Adapto el acabado visual a la identidad de cada cliente, desde lo más sobrio hasta lo más ilustrativo.' }
     ],
-    skillsEyebrow: '04 — Otras habilidades', skillsTitle: 'Más allá del 3D',
+    skillsEyebrow: '03 — Otras habilidades', skillsTitle: 'Más allá del 3D',
     skillsText: 'Otras disciplinas creativas que también trabajo y que puedo sumar a un proyecto.',
     skills: [
       { n: '01', title: 'Edición de vídeo', text: 'Montaje, ritmo y acabado de piezas para redes, presentaciones o recorridos 3D.', extra: '[Herramientas que usas · ejemplo de trabajo]' },
@@ -342,7 +324,7 @@ const TEXT = {
     aboutBio2: 'Uso Blender como herramienta principal de modelado y, a veces, retoco mis renders con Adobe Photoshop o Canva. Estoy abierto a cualquier oferta de trabajo en remoto, ya sea como interiorista, en diseño 3D de entornos u objetos, entre otras cosas. Consulta mis métodos de contacto más abajo.',
     aboutPlace: 'Torrevieja, España · Disponible para trabajo en remoto.',
     toolsLabel: 'Herramientas', tools: ['Blender', 'Cycles', 'EEVEE', 'Adobe Photoshop', 'Canva'],
-    contEyebrow: '05 — Contacto', contTitle: 'También puedes contactar aquí',
+    contEyebrow: '04 — Contacto', contTitle: 'También puedes contactar aquí',
     footer: '© 2026 Borja Gabriel Rodríguez · Diseño 3D de interiores en Blender'
   },
   en: {
@@ -378,7 +360,7 @@ const TEXT = {
       { title: 'Realistic interiors', text: 'Renders with believable lighting and materials, rendered in Cycles.' },
       { title: 'Custom style', text: 'I adapt the visual finish to each client’s identity, from understated to illustrative.' }
     ],
-    skillsEyebrow: '04 — Other skills', skillsTitle: 'Beyond 3D',
+    skillsEyebrow: '03 — Other skills', skillsTitle: 'Beyond 3D',
     skillsText: 'Other creative disciplines I also work in and can bring to a project.',
     skills: [
       { n: '01', title: 'Video editing', text: 'Editing, pacing and finishing for social media pieces, presentations or 3D walkthroughs.', extra: '[Tools you use · sample work]' },
@@ -391,7 +373,7 @@ const TEXT = {
     aboutBio2: 'Blender is my main modeling tool, and I sometimes touch up my renders in Adobe Photoshop or Canva. I am open to any remote job offer, whether as an interior designer or in 3D environment or object design, among other things. You will find my contact details below.',
     aboutPlace: 'Torrevieja, Spain · Available for remote work.',
     toolsLabel: 'Tools', tools: ['Blender', 'Cycles', 'EEVEE', 'Adobe Photoshop', 'Canva'],
-    contEyebrow: '05 — Contact', contTitle: 'You can also reach me here',
+    contEyebrow: '04 — Contact', contTitle: 'You can also reach me here',
     footer: '© 2026 Borja Gabriel Rodríguez · 3D interior design in Blender'
   }
 };
@@ -544,7 +526,6 @@ function render() {
   projects = buildProjects(t);
   renderProjects(t);
   $('services').innerHTML = t.services.map((s) => '<div class="tile reveal"><h3 class="h3">' + esc(s.title) + '</h3><p>' + esc(s.text) + '</p></div>').join('');
-  $('tools').innerHTML = t.tools.map((x) => '<li>' + esc(x) + '</li>').join('');
   $('skills').innerHTML = t.skills.map((k) => '<article class="skill reveal"><span class="num">' + esc(k.n) + '</span><h3 class="h3" style="font-size:21px">' + esc(k.title) + '</h3><p class="muted">' + esc(k.text) + '</p><p class="dim" style="font-size:14px">' + esc(k.extra) + '</p></article>').join('');
   renderTheme();
   renderForm();
