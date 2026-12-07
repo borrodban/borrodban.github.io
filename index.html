@@ -315,8 +315,8 @@ const TEXT = {
     skillsEyebrow: '03 — Otras habilidades', skillsTitle: 'Más allá del 3D',
     skillsText: 'Otras disciplinas creativas que también trabajo y que puedo sumar a un proyecto.',
     skills: [
-      { n: '01', title: 'Edición de vídeo', text: 'Montaje, ritmo y acabado de piezas para redes, presentaciones o recorridos 3D.', tools: ['Wondershare Filmora 14 en adelante'] },
-      { n: '02', title: 'Composición musical', text: 'Música original para vídeos, presentaciones y proyectos audiovisuales.', tools: ['Logic Pro X', 'FL Studio 12 en adelante'] },
+      { n: '01', title: 'Edición de vídeo', text: 'Montaje, ritmo y acabado de piezas para redes, presentaciones o recorridos 3D.', tools: ['Wondershare Filmora 14 en adelante', 'DaVinci Resolve'] },
+      { n: '02', title: 'Composición musical', text: 'Música original para vídeos, presentaciones y proyectos audiovisuales.', tools: ['Logic Pro X', 'FL Studio 12 en adelante'], link: { label: 'Bandcamp', href: 'https://orangeademusic.bandcamp.com/' } },
       { n: '03', title: 'Diseño gráfico e interfaces (UI)', text: 'Identidad visual, piezas gráficas y diseño de interfaces para webs y aplicaciones.', tools: ['Adobe Photoshop', 'Canva', 'PicsArt', 'Blender 5.2'] }
     ],
     photoSlot: '[Tu foto o un render de tu espacio de trabajo]',
@@ -365,8 +365,8 @@ const TEXT = {
     skillsEyebrow: '03 — Other skills', skillsTitle: 'Beyond 3D',
     skillsText: 'Other creative disciplines I also work in and can bring to a project.',
     skills: [
-      { n: '01', title: 'Video editing', text: 'Editing, pacing and finishing for social media pieces, presentations or 3D walkthroughs.', tools: ['Wondershare Filmora 14 and later'] },
-      { n: '02', title: 'Music composition', text: 'Original music for videos, presentations and audiovisual projects.', tools: ['Logic Pro X', 'FL Studio 12 and later'] },
+      { n: '01', title: 'Video editing', text: 'Editing, pacing and finishing for social media pieces, presentations or 3D walkthroughs.', tools: ['Wondershare Filmora 14 and later', 'DaVinci Resolve'] },
+      { n: '02', title: 'Music composition', text: 'Original music for videos, presentations and audiovisual projects.', tools: ['Logic Pro X', 'FL Studio 12 and later'], link: { label: 'Bandcamp', href: 'https://orangeademusic.bandcamp.com/' } },
       { n: '03', title: 'Graphic & UI design', text: 'Visual identity, graphic pieces and interface design for websites and apps.', tools: ['Adobe Photoshop', 'Canva', 'PicsArt', 'Blender 5.2'] }
     ],
     photoSlot: '[Your photo or a render of your workspace]',
@@ -531,7 +531,7 @@ function render() {
   projects = buildProjects(t);
   renderProjects(t);
   $('services').innerHTML = t.services.map((s) => '<div class="tile reveal"><h3 class="h3">' + esc(s.title) + '</h3><p>' + esc(s.text) + '</p></div>').join('');
-  $('skills').innerHTML = t.skills.map((k) => '<article class="skill reveal"><span class="num">' + esc(k.n) + '</span><h3 class="h3" style="font-size:21px">' + esc(k.title) + '</h3><p class="muted">' + esc(k.text) + '</p><ul class="chips" aria-label="' + esc(t.toolsLabel) + '" style="margin-top:auto;padding-top:6px">' + k.tools.map((x) => '<li>' + esc(x) + '</li>').join('') + '</ul></article>').join('');
+  $('skills').innerHTML = t.skills.map((k) => '<article class="skill reveal"><span class="num">' + esc(k.n) + '</span><h3 class="h3" style="font-size:21px">' + esc(k.title) + '</h3><p class="muted">' + esc(k.text) + '</p><ul class="chips" aria-label="' + esc(t.toolsLabel) + '" style="margin-top:auto;padding-top:6px">' + k.tools.map((x) => '<li>' + esc(x) + '</li>').join('') + '</ul>' + (k.link ? '<a class="btn small solid" href="' + esc(k.link.href) + '" target="_blank" rel="noopener" style="align-self:flex-start">' + esc(k.link.label) + '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>' : '') + '</article>').join('');
   renderTheme();
   renderForm();
   if (boxProject !== null) updateBox();
